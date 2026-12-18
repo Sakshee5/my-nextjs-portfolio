@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
-import { introLine, socialLinks, voiceGuide } from "./config";
+import { FiArrowUpRight, FiGithub } from "react-icons/fi";
+import { controller, introLine, socialLinks } from "./config";
 import { Contact } from "./components/footer";
 import Noodle from "./components/noodle";
 
@@ -19,24 +19,21 @@ export default function Home() {
           <div className="intro">
             <p>{introLine}</p>
             <p>
-              After a few months building <Link href="/projects/tailwag">Tailwag</Link>, a social
-              quadruped, I was hooked on human-robot interaction (HRI). Now I’m building the
-              behavior controller behind <Link href="/projects/noodle">Noodle</Link>, my own
-              embodied social companion.
+              Working on <Link href="/projects/tailwag">Tailwag</Link> got me hooked on human-robot
+              interaction (HRI). Now I’m building the behavior controller for{" "}
+              <Link href="/projects/noodle">Noodle</Link>, a simulated desk lamp that can pause
+              mid-dance to nod at you without stopping the music.
             </p>
           </div>
           <Contact />
         </div>
         <div>
           <Noodle />
-          <div className="lamp-links">
-            <Link href="/projects/noodle" className="more">
-              Explore the behavior controller <FiArrowRight aria-hidden="true" />
-            </Link>
-            <a className="more" href={voiceGuide}>
-              Wanna talk to Noodle? Set up voice <FiArrowUpRight aria-hidden="true" />
-            </a>
-          </div>
+          <a className="more lamp-repo" href={controller} target="_blank" rel="noopener noreferrer">
+            <FiGithub aria-hidden="true" />
+            Want to turn Noodle into a social presence?
+            <FiArrowUpRight aria-hidden="true" />
+          </a>
         </div>
       </section>
       <section className="my-story" id="my-story" aria-labelledby="story-heading">
@@ -73,9 +70,9 @@ export default function Home() {
             </li>
             <li>
               The trust I earned there helped me move into physical AI. I led development of{" "}
-              <Link href="/projects/tailwag">Tailwag</Link> and combined face and speaker
-              recognition so it could turn toward whoever was talking. I also trained{" "}
-              <Link href="/projects#go2">six movement policies</Link> for the Unitree Go2 in MuJoCo.
+              <Link href="/projects/tailwag">Tailwag</Link> and ran a three-day field study with 32
+              employees. I also trained <Link href="/projects#go2">six movement policies</Link> for
+              the Unitree Go2 in MuJoCo.
             </li>
             <li>
               When priorities shifted and my work on Tailwag ended, one question stuck with me. How

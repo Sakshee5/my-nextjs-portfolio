@@ -210,30 +210,23 @@ em,
   color: var(--ink);
   letter-spacing: -0.028em;
 }
-.lamp-hint,
-.lamp-links {
+.lamp-hint {
   text-align: center;
   color: var(--muted);
   font-size: 14px;
-}
-.lamp-hint {
   margin-top: 14px;
 }
-.lamp-links {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  margin-top: 8px;
-}
-.lamp-links .more {
+.lamp-repo {
+  width: fit-content;
+  margin: 10px auto 0;
+  text-align: center;
+  text-wrap: balance;
   color: var(--accent);
-  gap: 4px;
 }
-.lamp-links .more + .more {
-  color: var(--secondary);
-  font-size: 14px;
+.lamp-repo svg {
+  flex: none;
 }
-.lamp-links .more:hover {
+.lamp-repo:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -443,7 +436,6 @@ h2 {
   margin-bottom: 16px;
 }
 .motion-study h2 {
-  font-size: clamp(32px, 3.1vw, 44px);
   text-wrap: balance;
 }
 .motion-study h2 + p {
@@ -526,6 +518,7 @@ h2 {
   gap: 16px;
   margin: 20px 0 10px;
 }
+.motion-study h2,
 .project-title h3 {
   font-size: 28px;
 }
