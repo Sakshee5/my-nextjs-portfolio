@@ -973,65 +973,21 @@ h2 {
     padding: 0;
   }
 }
-.handoff {
-  background: var(--panel);
-  padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  margin-top: 26px;
+.controller-example {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
 }
-.handoff [role="group"] {
-  display: flex;
-  gap: 14px;
-  margin-bottom: 26px;
-}
-.handoff button {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  flex: 1;
-  padding: 10px 6px;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 500;
-}
-.handoff button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--paper);
-}
-.track {
-  display: flex;
-  gap: 5px;
+.controller-example a {
+  display: inline-flex;
   align-items: center;
-  margin-bottom: 6px;
-  font-size: 14px;
+  gap: 8px;
 }
-.track span {
-  width: 18%;
+.controller-example svg,
+.controller-example a:hover {
+  color: var(--accent);
 }
-.track b {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 3px;
-  background: var(--paper);
-  border-radius: 6px;
-  flex: 1;
-  font-weight: 500;
-  text-align: center;
-  min-height: 50px;
-}
-.track b:only-of-type {
-  color: #21473e;
-  background: #bdd9d2;
-}
-.track b[data-active="true"] {
-  color: #56340b;
-  background: #ffd08c;
-}
-.handoff p {
-  font-size: 16px;
-  margin: 18px 0 0;
-  min-height: 3.5em;
+.controller-example svg {
+  font-size: 0.75em;
 }
 .archive details,
 .entry {
@@ -1325,23 +1281,6 @@ h2 {
   #fun .album {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-  }
-  .handoff {
-    padding: 13px;
-  }
-  .handoff [role="group"] {
-    gap: 5px;
-  }
-  .handoff button,
-  .track {
-    font-size: 12px;
-  }
-  .track span {
-    width: 20%;
-  }
-  .handoff p {
-    min-height: 7em;
-    font-size: 15px;
   }
   .resume .more {
     float: none;

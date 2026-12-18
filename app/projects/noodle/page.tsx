@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { FiArrowDown, FiArrowUpRight, FiCpu, FiLayers } from "react-icons/fi";
 import { controller, sdk, voiceGuide } from "app/config";
-import Handoff from "./handoff";
 
 export const metadata = { title: "Noodle · Robot behavior controller" };
 
@@ -71,14 +70,11 @@ export default function NoodleStory() {
           </div>
         </figure>
       </div>
-      <div className="reading">
-        <h2>One neck, two jobs</h2>
-        <p>
-          Noodle is swaying to a song when you ask for a nod. Both movements need the same motors.
-          Step through the handoff to see what pauses and what keeps playing.
-        </p>
-        <Handoff />
-      </div>
+      <h2 className="controller-example">
+        <a href={controller + "#how-behaviors-share-a-robot"}>
+          One neck, two jobs <FiArrowUpRight aria-hidden="true" />
+        </a>
+      </h2>
     </article>
   );
 }
