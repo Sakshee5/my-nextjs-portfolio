@@ -24,14 +24,8 @@ export default function Home() {
               remember.
             </p>
             <p>
-              I was hooked on human-robot interaction (HRI). And I started wondering,{" "}
-              <em>
-                how much of what I taught a robot dog could I reuse on a completely different robot?
-              </em>
-            </p>
-            <p>
-              Now I’m building a behavior controller that lets robots with different bodies share
-              skills. My first test case?{" "}
+              That got me hooked on human-robot interaction (HRI). Now I’m building a behavior
+              controller that lets robots with different bodies share skills. My first test case?{" "}
               <Link href="/projects/noodle">Noodle</Link>, a simulated desk lamp.
             </p>
           </div>
