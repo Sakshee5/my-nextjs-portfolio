@@ -13,7 +13,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let routes = [
     "",
     "edu",
-    "resume",
     "work-ex",
     "projects",
     "projects/noodle",

@@ -779,16 +779,14 @@ h2 {
 }
 
 .subpage,
-.story,
-.resume {
+.story {
   margin: 64px auto;
 }
 .narrow {
   max-width: 890px;
 }
 .subpage h1,
-.story h1,
-.resume h1 {
+.story h1 {
   font-size: clamp(44px, 5vw, 68px);
   letter-spacing: -0.06em;
   margin-bottom: 38px;
@@ -1155,62 +1153,13 @@ h2 {
   object-fit: contain;
   background: var(--panel);
 }
-.resume {
-  max-width: 830px;
-}
-.resume h1 {
-  margin-bottom: 8px;
-}
-.resume .more {
-  float: right;
-  margin-top: 12px;
-}
-.resume h2 {
-  font-size: 25px;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 8px;
-  margin: 34px 0 14px;
-}
-.resume h3 {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  line-height: 1.4;
-  font-size: 18px;
-  margin: 18px 0 5px;
-  letter-spacing: -0.015em;
-}
-.resume span {
-  font-size: 0.83em;
-  color: var(--muted);
-  white-space: nowrap;
-}
-.resume ul {
-  list-style: disc;
-  padding-left: 20px;
-}
-.resume li,
-.resume p {
-  color: var(--secondary);
-  margin-bottom: 0.35em;
-}
-.resume a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.resume-contact {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-}
 @media (max-width: 840px) {
   .story-pair {
     gap: 25px;
     margin-top: 25px;
   }
   .story,
-  .subpage,
-  .resume {
+  .subpage {
     margin: 38px auto;
   }
   .story .art {
@@ -1254,16 +1203,6 @@ h2 {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
-  .resume .more {
-    float: none;
-    margin-bottom: 20px;
-  }
-  .resume h3 {
-    display: block;
-  }
-  .resume span {
-    display: block;
-  }
 }
 @media print {
   @page {
@@ -1272,7 +1211,6 @@ h2 {
   }
   .topbar,
   .bottom,
-  .resume .more,
   .skip {
     display: none;
   }
@@ -1288,29 +1226,5 @@ h2 {
     --line: #aaa;
     --secondary: #222;
     --muted: #444;
-  }
-  .resume {
-    font:
-      10.5pt/1.32 Arial,
-      sans-serif;
-    margin: 0;
-  }
-  .resume h1 {
-    font-size: 23pt;
-    margin: 0 0 3pt;
-  }
-  .resume h2 {
-    font-size: 13pt;
-    margin: 10pt 0 4pt;
-    padding-bottom: 2pt;
-  }
-  .resume h3 {
-    display: flex;
-    font-size: 11pt;
-    margin: 6pt 0 2pt;
-  }
-  .resume li,
-  .resume p {
-    margin: 0 0 2pt;
   }
 }

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FiArrowUpRight } from "react-icons/fi";
+import { resumePath } from "app/config";
 import { ThemeSwitch } from "./theme-switch";
 
 const sections = [
@@ -29,9 +30,16 @@ export function Navbar() {
       </div>
       <div className="navtools">
         <ThemeSwitch />
-        <Link className="resume-link" href="/resume" target="_blank">
+        <a
+          className="resume-link"
+          href={resumePath}
+          target="_blank"
+          rel="noopener noreferrer"
+          type="application/pdf"
+          aria-label="Résumé (PDF, opens in a new tab)"
+        >
           Résumé <FiArrowUpRight />
-        </Link>
+        </a>
       </div>
     </nav>
   );
