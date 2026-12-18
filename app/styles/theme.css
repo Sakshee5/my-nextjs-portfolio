@@ -973,22 +973,6 @@ h2 {
     padding: 0;
   }
 }
-.controller-example {
-  border-top: 1px solid var(--line);
-  padding-top: 24px;
-}
-.controller-example a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.controller-example svg,
-.controller-example a:hover {
-  color: var(--accent);
-}
-.controller-example svg {
-  font-size: 0.75em;
-}
 .archive details,
 .entry {
   border-top: 1px solid var(--line);

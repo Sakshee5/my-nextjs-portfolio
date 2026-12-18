@@ -70,11 +70,6 @@ export default function NoodleStory() {
           </div>
         </figure>
       </div>
-      <h2 className="controller-example">
-        <a href={controller + "#how-behaviors-share-a-robot"}>
-          One neck, two jobs <FiArrowUpRight aria-hidden="true" />
-        </a>
-      </h2>
     </article>
   );
 }
