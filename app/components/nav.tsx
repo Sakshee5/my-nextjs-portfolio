@@ -18,7 +18,7 @@ export function Navbar() {
   return (
     <nav aria-label="Main" className="topbar">
       <Link href="/" className="wordmark">
-        <img src="/mark.svg" width="32" height="32" alt="" /> Sakshee Patil
+        Sakshee Patil
       </Link>
       <div className="navlinks">
         {sections.map(([href, name]) => (

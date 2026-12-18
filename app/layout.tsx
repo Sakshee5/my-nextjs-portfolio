@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
   },
   icons: {
-    icon: "/mark.svg",
+    icon: { url: "/mark.svg?v=sp", type: "image/svg+xml", sizes: "any" },
   },
 };
 

@@ -55,7 +55,6 @@ main {
   min-width: 0;
 }
 .topbar,
-.wordmark,
 .navlinks,
 .navtools,
 .resume-link,
@@ -79,7 +78,6 @@ main {
   font-weight: 650;
   font-size: 21px;
   letter-spacing: -0.05em;
-  gap: 11px;
   margin-right: auto;
 }
 .navlinks,
@@ -653,10 +651,6 @@ h2 {
   }
   .wordmark {
     font-size: 19px;
-    gap: 8px;
-  }
-  .wordmark img {
-    width: 28px;
   }
   .navlinks {
     order: 3;
@@ -742,12 +736,6 @@ h2 {
 @media (max-width: 380px) {
   .topbar {
     column-gap: 5px;
-  }
-  .wordmark {
-    gap: 5px;
-  }
-  .wordmark img {
-    width: 24px;
   }
   .resume-link {
     padding: 6px 8px;
