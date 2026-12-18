@@ -62,9 +62,6 @@ export default function LampStory() {
           One question I’d like to test with people is whether a brief nod is enough to signal that
           Noodle will return to the task it paused.
         </p>
-        <Link className="more" href="/blog/one-neck">
-          Read the engineering note →
-        </Link>
       </div>
     </article>
   );
