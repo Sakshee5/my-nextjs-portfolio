@@ -25,7 +25,7 @@ export default function Footer() {
   return (
     <footer className="bottom">
       <Link href="/">© {new Date().getFullYear()} Sakshee Patil</Link>
-      <Link href="/photos">Photos</Link>
+      <Link href="/#my-story">My story</Link>
       <Contact />
     </footer>
   );

@@ -9,7 +9,8 @@ const sections = [
   ["/work-ex", "Work"],
   ["/projects", "Projects"],
   ["/blog", "Writing"],
-  ["/about", "About"],
+  ["/edu", "Education"],
+  ["/play", "Play"],
 ];
 
 export function Navbar() {
