@@ -1,62 +1,35 @@
-import React from "react";
-import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Photos",
-  description: "My Photos",
-};
+export const metadata = { title: "Photos" };
+const albums = [
+  { prefix: "win", count: 4, title: "Milestones" },
+  { prefix: "art", count: 5, title: "Art" },
+  { prefix: "fun", count: 6, title: "Out and about" },
+];
 
 export default function Photos() {
   return (
-    <section className="space-y-12">
-      <h1 className="text-2xl font-medium tracking-tight">Photos</h1>
-
-      {/* First Grid - 3 columns */}
-      <div className="photo-grid columns-3">
-        {[1, 2, 3, 4].map((num) => (
-          <div key={num} className="photo-item">
-            <Image
-              src={`/photos/win${num}.jpg`}
-              alt={`Photo ${num}`}
-              width={400}
-              height={400}
-              className="object-cover"
-            />
+    <section className="subpage">
+      <Link href="/about" className="more">
+        ← About
+      </Link>
+      <h1>Photos</h1>
+      {albums.map(({ prefix, count, title }) => (
+        <section key={prefix}>
+          <h2>{title}</h2>
+          <div className="album">
+            {Array.from({ length: count }, (_, i) => {
+              const src = "/photos/" + prefix + (i + 1) + ".jpg";
+              return (
+                <a key={src} href={src}>
+                  <Image src={src} alt={title + " · photo " + (i + 1)} width={480} height={360} />
+                </a>
+              );
+            })}
           </div>
-        ))}
-      </div>
-      
-      {/* First Grid - 3 columns */}
-      <div className="photo-grid columns-3">
-        {[1, 2, 3, 4, 5].map((num) => (
-          <div key={num} className="photo-item">
-            <Image
-              src={`/photos/art${num}.jpg`}
-              alt={`Photo ${num}`}
-              width={400}
-              height={400}
-              className="object-cover"
-            />
-          </div>
-        ))}
-      </div>
-
-      {/* First Grid - 3 columns */}
-      <div className="photo-grid columns-3">
-        {[1, 2, 3, 4, 5, 6].map((num) => (
-          <div key={num} className="photo-item">
-            <Image
-              src={`/photos/fun${num}.jpg`}
-              alt={`Photo ${num}`}
-              width={400}
-              height={400}
-              className="object-cover"
-            />
-          </div>
-        ))}
-      </div>
-      
+        </section>
+      ))}
     </section>
   );
 }

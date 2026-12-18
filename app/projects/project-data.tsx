@@ -11,7 +11,7 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    "title": "Swarm Builder: An multi-agent system to build new systems.",
+    "title": "Swarm Builder — Generating multi-agent systems",
     "year": 2025,
     "image": "/projects/swarm_builder.png",
     "url": "https://github.com/Sakshee5/swarm-builder",

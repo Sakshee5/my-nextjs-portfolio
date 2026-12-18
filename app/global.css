@@ -35,7 +35,7 @@
 }
 
 html {
-  min-width: 500px;
+  min-width: 0;
 }
 
 .prose {
@@ -46,8 +46,7 @@ html {
   @apply absolute invisible no-underline;
   margin-left: -1em;
   padding-right: 0.5em;
-  width: 100%;
-  max-width: 1000px;
+  width: 1em;
   cursor: pointer;
 }
 
@@ -96,10 +95,10 @@ html {
 }
 
 .prose h2,
-h3,
-h4,
-h5,
-h6 {
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
   @apply font-medium tracking-tight !important;
 }
 
@@ -148,28 +147,4 @@ table {
 
 .title {
   text-wrap: balance;
-}
-
-/* Portfolio Photo Overrides - Must be at the end to override other styles */
-.portfolio-photo-item {
-  border-radius: 8px !important;
-  width: 100% !important;
-  height: auto !important;
-  aspect-ratio: 4/3 !important;
-}
-
-.portfolio-photo-image {
-  border-radius: 8px !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-}
-
-/* Override any global circular image styles */
-.portfolio-photo-item img,
-.portfolio-photo-image {
-  border-radius: 8px !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
 }
