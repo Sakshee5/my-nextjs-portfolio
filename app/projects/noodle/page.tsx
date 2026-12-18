@@ -20,8 +20,8 @@ export default function LampStory() {
             acknowledge a request. A pause and a lean forward can suggest curiosity.
           </p>
           <p>
-            Move your cursor across the lamp or tap it for a nod. This browser demo uses the same
-            robot model as my simulator and runs without a camera or microphone.
+            Move your cursor anywhere on the page or tap the lamp for a nod. This browser demo uses
+            the same robot model as my simulator and runs without a camera or microphone.
           </p>
         </div>
         <Noodle />

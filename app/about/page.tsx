@@ -17,12 +17,19 @@ export default function About() {
           </p>
           <p>
             I studied mechanical engineering at IIT Indore, built generative AI tools at Deloitte,
-            and earned my master’s in AI at Duke. At Chewy, I get to bring movement and conversation
-            together on a real robot.
+            and earned my master’s in AI at Duke. At Chewy, I led development of{" "}
+            <Link href="/projects/tailwag">Tailwag</Link>, a social quadruped that could turn toward
+            the person speaking and pick up a conversation where it left off.
           </p>
           <p>
-            At home I’m building <Link href="/projects/noodle">Noodle</Link>, a simulated robot
-            lamp. I’m curious how much I can say with a little light and a tilt of the head.
+            When priorities shifted at Chewy, I moved on from Tailwag. I still wanted to explore how
+            robots interact with people. How can a robot show you it’s listening before it says a
+            word?
+          </p>
+          <p>
+            That’s why I started building <Link href="/projects/noodle">Noodle</Link> on my own.
+            It’s a simulated desk lamp, and I get to experiment with how much a tilt of the head or
+            a change in light can communicate.
           </p>
           <Contact />
         </div>

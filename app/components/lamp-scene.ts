@@ -1,20 +1,22 @@
 import * as T from "three";
 import URDFLoader, { URDFRobot } from "urdf-loader";
 
-export type Gesture = "Hello" | "Curious" | "Shy" | "Dance" | "Sleep" | "Follow";
-export type Command = { name: Gesture; start: number; x: number; y: number };
+export type Gesture = "Hello" | "Shy" | "Dance" | "Sleep" | "Follow";
+export type Command = {
+  name: Gesture;
+  start: number;
+  pointer?: { x: number; y: number };
+};
 
 // Base yaw, shoulder, elbow, neck yaw, head pitch (radians), bulb intensity.
 const rest = [0, 0.67, -1.21, 0.28, -0.12, 1];
 const joints = ["base_yaw", "shoulder_pitch", "elbow_pitch", "neck_yaw", "head_pitch"];
-function pose({ name, x, y }: Command, t: number) {
+function pose({ name, pointer }: Command, t: number, camera: T.OrthographicCamera) {
   switch (name) {
     case "Sleep":
       return [0, 0.9, -1.8, 0, 0.62, 0.02];
     case "Shy":
       return [0.42, 0.85, -1.58, -1.18 + 0.45 * Math.max(0, t - 1), 0.35, 0.3];
-    case "Curious":
-      return [-0.18, 0.26, -1, 0.96, -0.67 + 0.24 * Math.sin(t * 3), 1.35];
     case "Hello":
       return [0, 0.6, -1.1, 0.57, -0.18 - 0.38 * Math.cos(t * 6), 1];
     case "Dance": {
@@ -29,8 +31,27 @@ function pose({ name, x, y }: Command, t: number) {
       ];
     }
     default:
-      return [x * 0.32, 0.67 + y * 0.13, -1.21, 0.28 + x * 0.67, -0.12 + y * 0.65, 1];
+      return pointer ? aim(pointer, camera) : rest;
   }
+}
+
+// Treat the cursor as a point on a plane in front of the lamp. Project it
+// relative to the resting head pivot, even outside the canvas, then undo
+// the base and arm rotations before solving the two remaining head angles.
+function aim(pointer: { x: number; y: number }, camera: T.OrthographicCamera) {
+  const direction = new T.Vector3(
+    pointer.x * camera.right,
+    pointer.y * camera.top - 0.2,
+    0.36,
+  ).applyQuaternion(camera.quaternion);
+  const yaw = Math.atan2(-direction.y, -direction.x) * 0.55;
+  const shoulder = 0.64 - 0.22 * Math.atan(pointer.y - 0.55);
+  const elbow = -1.18;
+  direction.applyAxisAngle(new T.Vector3(0, 0, 1), -yaw);
+  direction.applyAxisAngle(new T.Vector3(0, 1, 0), -shoulder - elbow);
+  const { x, y, z } = direction;
+  // The URDF loader enforces the physical limits of each joint.
+  return [yaw, shoulder, elbow, Math.atan2(-y, -x), Math.atan2(-z, Math.hypot(x, y)), 1];
 }
 
 function loadRobot() {
@@ -65,7 +86,7 @@ export async function createLamp(canvas: HTMLCanvasElement, command: Command, do
   const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.01, 10);
   camera.up.set(0, 0, 1);
   camera.position.set(-1.48, -2.55, 1.15);
-  camera.lookAt(-0.06, 0, 0.315);
+  camera.lookAt(0, 0, 0.34);
   scene.add(robot, new T.HemisphereLight(0xfff9ee, 0xb0a496, 1.54));
   function light(color: number, intensity: number, x: number, y: number, z: number) {
     const key = new T.DirectionalLight(color, intensity);
@@ -77,8 +98,16 @@ export async function createLamp(canvas: HTMLCanvasElement, command: Command, do
   light(0xcedaff, 0.55, 1, -2, 0.4);
 
   const bulb = new T.MeshBasicMaterial({ color: 0xffedac });
-  const shell = new T.MeshStandardMaterial({ color: 0xe4e1d9, roughness: 0.38, metalness: 0.24 });
-  const metal = new T.MeshPhongMaterial({ color: 0x474849, specular: 0xbbad9e, shininess: 18 });
+  const shell = new T.MeshStandardMaterial({
+    color: 0xe4e1d9,
+    roughness: 0.38,
+    metalness: 0.24,
+  });
+  const metal = new T.MeshPhongMaterial({
+    color: 0x474849,
+    specular: 0xbbad9e,
+    shininess: 18,
+  });
   robot.traverse((node) => {
     if (!(node instanceof T.Mesh)) return;
     const mat = node.material;
@@ -87,6 +116,13 @@ export async function createLamp(canvas: HTMLCanvasElement, command: Command, do
     else if (mat.name !== "fixture_black") node.material = shell;
     if (node.material !== mat) mat.dispose();
   });
+  // The URDF turntable is an invisible joint. Draw its spindle so the
+  // shoulder stays visually connected to the base at every viewing angle.
+  const spindle = new T.Mesh(new T.CylinderGeometry(0.029, 0.035, 0.055, 32), metal);
+  spindle.rotation.x = Math.PI / 2;
+  spindle.position.z = 0.06 + 0.055 / 2;
+  robot.add(spindle);
+
   // A soft contact shadow and light spilling from the emitter onto the desk.
   const textureCanvas = document.createElement("canvas");
   textureCanvas.width = textureCanvas.height = 256;
@@ -118,7 +154,12 @@ export async function createLamp(canvas: HTMLCanvasElement, command: Command, do
   const spot = pool(0xffeaa5, 0.3, 0.2, 0.88);
   const emitter = robot.links.light_emitter_link;
   const glow = new T.Sprite(
-    new T.SpriteMaterial({ map: texture, transparent: true, color: 0xffcb52, depthWrite: false }),
+    new T.SpriteMaterial({
+      map: texture,
+      transparent: true,
+      color: 0xffcb52,
+      depthWrite: false,
+    }),
   );
   glow.scale.setScalar(0.42);
   glow.position.x = 0.055;
@@ -139,7 +180,7 @@ export async function createLamp(canvas: HTMLCanvasElement, command: Command, do
     const t = Math.max(0, (now - command.start) / 1000);
     const playing = command.name !== "Follow" && command.name !== "Sleep";
     if (playing && t > (command.name === "Dance" ? 4.2 : 2.15)) done();
-    const target = pose(command, reduce.matches ? 0.55 : t);
+    const target = pose(command, reduce.matches ? 0.55 : t, camera);
     let moving = false;
     target.forEach((goal, i) => {
       const delta = goal - angles[i];
@@ -174,7 +215,7 @@ export async function createLamp(canvas: HTMLCanvasElement, command: Command, do
   const size = new ResizeObserver(() => {
     const { clientWidth: w, clientHeight: h } = canvas;
     if (!w || !h) return;
-    const scale = Math.max(0.45, (0.52 * h) / w);
+    const scale = Math.max(0.47, (0.55 * h) / w);
     camera.top = scale;
     camera.bottom = -scale;
     camera.right = (scale * w) / h;

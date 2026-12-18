@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FiMoon, FiMusic, FiSun, FiEye, FiSmile, FiRotateCcw } from "react-icons/fi";
+import { FiMoon, FiMusic, FiSun, FiArrowUpRight, FiSmile, FiRotateCcw } from "react-icons/fi";
+import { controller } from "app/config";
 import type { Command, Gesture, createLamp } from "./lamp-scene";
 
 const choices = [
-  ["Curious", FiEye],
   ["Shy", FiSmile],
   ["Dance", FiMusic],
   ["Sleep", FiMoon],
@@ -15,12 +15,12 @@ type Lamp = Awaited<ReturnType<typeof createLamp>>;
 export default function Noodle() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const lamp = useRef<Lamp>();
-  const cmd = useRef<Command>({ name: "Follow", start: 0, x: 0, y: 0 });
+  const cmd = useRef<Command>({ name: "Follow", start: 0 });
   const [active, setActive] = useState<Gesture>("Follow");
   const [state, setState] = useState<"loading" | "ready" | "poster">("loading");
 
   function play(name: Gesture) {
-    Object.assign(cmd.current, { name, start: performance.now(), x: 0, y: 0 });
+    Object.assign(cmd.current, { name, start: performance.now() });
     setActive(name);
     lamp.current?.refresh();
   }
@@ -29,6 +29,21 @@ export default function Noodle() {
     let cancelled = false;
     const surface = canvas.current!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    function follow(event: PointerEvent) {
+      if (event.pointerType === "touch" || reduce.matches) return;
+      const rect = surface.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      // Keep the latest target during gestures so Noodle can resume tracking.
+      cmd.current.pointer = {
+        x: (2 * (event.clientX - rect.left)) / rect.width - 1,
+        y: 1 - (2 * (event.clientY - rect.top)) / rect.height,
+      };
+      if (cmd.current.name === "Follow") lamp.current?.refresh();
+    }
+    function resetTarget() {
+      cmd.current.pointer = undefined;
+      lamp.current?.refresh();
+    }
     async function boot() {
       try {
         if (!window.WebGL2RenderingContext) throw Error("No WebGL");
@@ -37,8 +52,12 @@ export default function Noodle() {
         const instance = await createLamp(surface, cmd.current, () => play("Follow"));
         if (cancelled) return instance.dispose();
         lamp.current = instance;
+        window.addEventListener("pointermove", follow, { passive: true });
+        document.documentElement.addEventListener("pointerleave", resetTarget);
+        window.addEventListener("blur", resetTarget);
+        reduce.addEventListener("change", resetTarget);
         setState("ready");
-        play(reduce.matches ? "Follow" : "Hello");
+        instance.refresh();
       } catch {
         if (!cancelled) setState("poster");
       }
@@ -46,6 +65,10 @@ export default function Noodle() {
     boot();
     return () => {
       cancelled = true;
+      window.removeEventListener("pointermove", follow);
+      document.documentElement.removeEventListener("pointerleave", resetTarget);
+      window.removeEventListener("blur", resetTarget);
+      reduce.removeEventListener("change", resetTarget);
       lamp.current?.dispose();
       lamp.current = undefined;
     };
@@ -55,9 +78,20 @@ export default function Noodle() {
   const ready = state === "ready";
   return (
     <div className="playground">
-      <div className="lamp-label" aria-hidden="true">
-        Meet Noodle
+      <a
+        className="lamp-label"
+        href={controller}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Meet Noodle on GitHub, independent self project"
+      >
+        <span>
+          Meet Noodle <FiArrowUpRight aria-hidden="true" />
+        </span>
+        <small>Independent Self Project</small>
         <svg
+          className="sketch"
+          aria-hidden="true"
           width="61"
           height="41"
           viewBox="0 0 61 41"
@@ -68,28 +102,12 @@ export default function Noodle() {
         >
           <path d="M56 2C53 27 26 33 5 23M12 34L4 23L18 19" />
         </svg>
-      </div>
+      </a>
       <button
         className="model"
         disabled={!ready}
         aria-label={sleeping ? "Wake Noodle" : "Make Noodle nod"}
         onClick={() => play(sleeping ? "Follow" : "Hello")}
-        onPointerMove={(e) => {
-          if (
-            cmd.current.name !== "Follow" ||
-            e.pointerType === "touch" ||
-            matchMedia("(prefers-reduced-motion: reduce)").matches
-          )
-            return;
-          const box = e.currentTarget.getBoundingClientRect();
-          cmd.current.x = 1 - (2 * (e.clientX - box.left)) / box.width;
-          cmd.current.y = (2 * (e.clientY - box.top)) / box.height - 1;
-          lamp.current?.refresh();
-        }}
-        onPointerLeave={() => {
-          cmd.current.x = cmd.current.y = 0;
-          lamp.current?.refresh();
-        }}
       >
         {!ready && (
           <img
@@ -120,7 +138,14 @@ export default function Noodle() {
               </button>
             );
           })}
-          <button aria-label="Reset Noodle" disabled={!ready} onClick={() => play("Follow")}>
+          <button
+            aria-label="Reset Noodle"
+            disabled={!ready}
+            onClick={() => {
+              cmd.current.pointer = undefined;
+              play("Follow");
+            }}
+          >
             <FiRotateCcw />
           </button>
         </div>

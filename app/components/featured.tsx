@@ -54,22 +54,3 @@ export function Featured() {
     </div>
   );
 }
-
-export function Writing() {
-  return (
-    <div className="rows">
-      <Link href="/blog/one-neck">
-        <span>Dec 2026</span>Two behaviors, one neck. Who gets to move?
-        <FiArrowUpRight />
-      </Link>
-      <a href="https://saksheepatil05.medium.com/are-current-state-of-the-art-sota-llms-intelligent-5db2cdc95b0b">
-        <span>Jan 2025</span>Are current state-of-the-art LLMs intelligent?
-        <FiArrowUpRight />
-      </a>
-      <a href="https://saksheepatil05.medium.com/pov-my-first-week-exploring-mechanistic-interpretability-f1d3e4a6f01a">
-        <span>Nov 2024</span>My first week exploring mechanistic interpretability
-        <FiArrowUpRight />
-      </a>
-    </div>
-  );
-}

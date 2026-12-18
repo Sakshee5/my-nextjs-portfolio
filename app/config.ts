@@ -3,7 +3,7 @@ export const metaData = {
   name: "Sakshee Patil",
   title: "Sakshee Patil — Robotics & AI Engineer",
   description:
-    "I build robots that interact with people. Explore my work on social robots at Chewy and Noodle, my expressive robot lamp.",
+    "Sakshee Patil’s portfolio of work in robotics, computer vision, and conversational AI, plus independent projects, writing, and art.",
   ogImage: "/og",
 };
 
