@@ -8,8 +8,8 @@ import { ThemeSwitch } from "./theme-switch";
 const sections = [
   ["/work-ex", "Work"],
   ["/projects", "Projects"],
-  ["/blog", "Writing"],
   ["/edu", "Education"],
+  ["/blog", "Writing"],
   ["/play", "Play"],
 ];
 
