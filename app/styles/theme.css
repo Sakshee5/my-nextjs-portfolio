@@ -348,9 +348,28 @@ h2 {
   position: absolute;
   inset: 0;
 }
-.sage {
-  background: linear-gradient(110deg, #dbe9e2, #b6ccc6);
-  color: #486358;
+.tailwag-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.tailwag-photos > * {
+  overflow: hidden;
+  border-radius: 14px;
+  aspect-ratio: 3 / 4;
+}
+.tailwag-photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+}
+.project .tailwag-photos {
+  aspect-ratio: 540 / 260;
+  grid-template-rows: minmax(0, 1fr);
+}
+.project .tailwag-photos > * {
+  aspect-ratio: auto;
 }
 .night {
   background:
@@ -607,10 +626,13 @@ h2 {
 }
 @media (prefers-reduced-motion: no-preference) {
   .art img,
+  .tailwag-photos img,
   .project svg {
     transition: transform 0.35s;
   }
-  .project:hover .art img {
+  .project:hover .art img,
+  .project:hover .tailwag-photos img,
+  .tailwag-photos a:hover img {
     transform: scale(1.035);
   }
   .project:hover .project-title svg {

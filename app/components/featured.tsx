@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { TailwagPhotos } from "./tailwag-photos";
 import { FiArrowUpRight } from "react-icons/fi";
 
-export function Art({ lamp = false }: { lamp?: boolean }) {
-  return lamp ? (
+function NoodleArt() {
+  return (
     <div className="art night" aria-hidden="true">
       <i className="beam" />
       <img src="/noodle/portrait.png" alt="" />
@@ -14,10 +15,6 @@ export function Art({ lamp = false }: { lamp?: boolean }) {
         <path d="M40 121v-13h14M184 108h14v13M40 226v13h14M184 239h14v-13" strokeWidth="2" />
         <path d="M202 131L308 86" strokeDasharray="4 5" />
       </svg>
-    </div>
-  ) : (
-    <div className="art sage">
-      <img src="/tailwag.svg" alt="Illustration of a quadruped robot listening to a voice" />
     </div>
   );
 }
@@ -42,7 +39,7 @@ export function Featured() {
     <div className="pair">
       {projects.map(({ title, label, href, text }) => (
         <Link href={href} className="project" key={href}>
-          <Art lamp={title === "Noodle"} />
+          {title === "Noodle" ? <NoodleArt /> : <TailwagPhotos />}
           <div className="project-title">
             <h3>{title}</h3>
             <span>{label}</span>

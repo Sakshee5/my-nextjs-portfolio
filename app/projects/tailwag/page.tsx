@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Art } from "app/components/featured";
+import { TailwagPhotos } from "app/components/tailwag-photos";
 
 export const metadata = { title: "Tailwag at Chewy" };
 export default function Tailwag() {
@@ -19,7 +19,7 @@ export default function Tailwag() {
             robot.
           </p>
         </div>
-        <Art />
+        <TailwagPhotos fullSizeLinks />
       </div>
       <div className="reading">
         <h2>Making attention visible</h2>
