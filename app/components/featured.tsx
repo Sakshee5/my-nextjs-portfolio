@@ -30,7 +30,7 @@ const projects = [
     title: "Noodle",
     label: "Independent project",
     href: "/projects/noodle",
-    text: "A simulated desk lamp that follows objects, nods in reply, and expresses curiosity through movement and light.",
+    text: "A behavior controller that coordinates 29 behaviors, from tracking a book to nodding without interrupting a song.",
   },
 ];
 

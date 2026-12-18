@@ -184,18 +184,6 @@ em,
   font-size: 1.08em;
   letter-spacing: -0.055em;
 }
-.hero .eyebrow {
-  display: block;
-}
-.hero .eyebrow .dash {
-  display: inline-block;
-  vertical-align: middle;
-  margin-right: 10px;
-}
-.hero .eyebrow a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 .intro {
   font-size: clamp(17px, 1.48vw, 19px);
   line-height: 1.58;
@@ -222,22 +210,30 @@ em,
   color: var(--ink);
   letter-spacing: -0.028em;
 }
-.lamp-hint {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  align-items: center;
+.lamp-hint,
+.lamp-links {
+  text-align: center;
   color: var(--muted);
   font-size: 14px;
-  margin-top: 16px;
-  flex-wrap: wrap;
 }
-.lamp-hint .more {
+.lamp-hint {
+  margin-top: 14px;
+}
+.lamp-links {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.lamp-links .more {
   color: var(--accent);
-  font-size: inherit;
   gap: 4px;
 }
-.lamp-hint .more:hover {
+.lamp-links .more + .more {
+  color: var(--secondary);
+  font-size: 14px;
+}
+.lamp-links .more:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -877,6 +873,55 @@ h2 {
   font-size: 15px;
   color: var(--secondary);
 }
+.controller-flow {
+  display: grid;
+  gap: 29px;
+  padding: 0 3%;
+}
+.controller-flow li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 13px 18px;
+}
+.controller-flow .decision {
+  background: var(--tint);
+  border-color: var(--honey);
+}
+.controller-flow svg {
+  color: var(--accent);
+  flex: none;
+  font-size: 21px;
+}
+.controller-flow .flow-arrow {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.controller-flow strong {
+  font-size: 17px;
+  font-weight: 600;
+}
+.controller-flow span {
+  display: block;
+  color: var(--secondary);
+  font-size: 15px;
+  line-height: 1.45;
+  margin-top: 2px;
+}
+@media (max-width: 840px) {
+  .story .story-pair {
+    gap: 24px;
+  }
+  .controller-flow {
+    padding: 0;
+  }
+}
 .handoff {
   background: var(--panel);
   padding: 24px;
@@ -1036,6 +1081,40 @@ h2 {
 }
 .my-story .copy p {
   margin: 20px 0 0;
+}
+.career-path {
+  margin-top: 24px;
+  padding-left: 5px;
+}
+.career-path li {
+  position: relative;
+  padding: 0 0 18px 24px;
+}
+.career-path li:last-child {
+  padding-bottom: 0;
+}
+.career-path li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.85em;
+  height: 100%;
+  border-left: 1px solid var(--line);
+}
+.career-path li::after {
+  content: "";
+  position: absolute;
+  top: 0.85em;
+  left: 0;
+  transform: translate(-45%, -50%);
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--honey);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.career-path li:last-child::after {
+  background: var(--honey);
 }
 .my-story .reflection {
   color: var(--ink);

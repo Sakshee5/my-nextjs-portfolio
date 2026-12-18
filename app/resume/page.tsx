@@ -34,7 +34,7 @@ export default function Resume() {
         ))}
       <h2>Independent project</h2>
       <h3>
-        <Link href="/projects/noodle">Noodle · Expressive robot lamp</Link>
+        <Link href="/projects/noodle">Noodle · Robot behavior controller</Link>
         <span>Dec 2026 – Present</span>
       </h3>
       <ul>

@@ -1,9 +1,9 @@
 import Link from "next/link";
-import Noodle from "app/components/noodle";
-import { controller, sdk } from "app/config";
+import { FiArrowDown, FiArrowUpRight, FiCpu, FiLayers, FiSliders, FiZap } from "react-icons/fi";
+import { controller, sdk, voiceGuide } from "app/config";
 import Handoff from "./handoff";
 
-export const metadata = { title: "Noodle, an expressive robot lamp" };
+export const metadata = { title: "Noodle · Robot behavior controller" };
 export default function LampStory() {
   return (
     <article className="story">
@@ -12,25 +12,52 @@ export default function LampStory() {
       </Link>
       <div className="pair story-pair">
         <div>
-          <div className="eyebrow">Independent project · Simulation</div>
+          <div className="eyebrow">Independent project · Robot behavior controller</div>
           <h1>Noodle</h1>
-          <p>How can a lamp show that it heard you?</p>
+          <p>What happens when a robot needs to do two things with the same motor?</p>
           <p>
-            I gave a simulated desk lamp five joints, a voice, and a light. A small nod can
-            acknowledge a request. A pause and a lean forward can suggest curiosity.
+            I built a Python <a href={controller}>behavior controller</a> to decide which actions
+            can run together, which can pause, and when to resume them. I’m testing it with Noodle,
+            a simulated desk lamp with five joints and 29 behaviors.
           </p>
           <p>
-            Move your cursor anywhere on the page or tap the lamp for a nod. This browser demo uses
-            the same robot model as my simulator and runs without a camera or microphone.
+            The <Link href="/">homepage lamp</Link> previews a few gestures. To talk to Noodle,{" "}
+            <a href={voiceGuide}>
+              run the full system on your laptop{" "}
+              <FiArrowUpRight aria-hidden="true" style={{ display: "inline" }} />
+            </a>
+            .
           </p>
         </div>
-        <Noodle />
+        <ol className="controller-flow" aria-label="How a nod reaches the simulator">
+          {(
+            [
+              [FiLayers, "Behaviors", "Noodle is swaying to music when you ask for a nod."],
+              [
+                FiCpu,
+                "Behavior controller",
+                "Pauses the sway and gives the nod control of the neck.",
+              ],
+              [FiSliders, "Lamp adapter", "Translates the nod request into a lamp SDK call."],
+              [FiZap, "Robot SDK", "Moves the simulated joints while the song keeps playing."],
+            ] as const
+          ).map(([Icon, title, detail], index) => (
+            <li key={title} className={index === 1 ? "decision" : undefined}>
+              {index > 0 && <FiArrowDown aria-hidden="true" className="flow-arrow" />}
+              <Icon aria-hidden="true" />
+              <div>
+                <strong>{title}</strong>
+                <span>{detail}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
       <div className="reading">
         <h2>One neck, two jobs</h2>
         <p>
-          Imagine Noodle swaying along to a song. You ask for a nod. The two movements need the same
-          neck, but the music can keep playing. Step through the handoff below.
+          Playing music requires the speaker. Swaying is optional. Step through the handoff to see
+          how the controller lets a nod borrow the neck motors without stopping the song.
         </p>
         <Handoff />
         <h2>From a webcam frame to a moving beam</h2>
@@ -51,12 +78,12 @@ export default function LampStory() {
           bottles are in view, the lamp skips the gesture. The reminder still matters even when the
           visual cue is ambiguous.
         </p>
-        <h2>Two pieces of software</h2>
+        <h2>Could another robot use the same controller?</h2>
         <p>
-          The <a href={controller}>behavior controller</a> decides what runs and when. Its laptop
-          profile brings together 29 behaviors, including object tracking, voice interaction,
-          reminders, and gestures. The <a href={sdk}>robot SDK</a> translates commands into joint
-          motion, light, and audio. An adapter keeps lamp-specific details out of the controller.
+          I kept the controller independent of the lamp’s joints. A behavior can request a nod
+          without knowing how many motors it takes. The <a href={sdk}>lamp adapter and SDK</a>{" "}
+          handle the mechanics. A different robot could reuse that behavior by providing its own
+          adapter for the same operation.
         </p>
         <p>
           One question I’d like to test with people is whether a brief nod is enough to signal that

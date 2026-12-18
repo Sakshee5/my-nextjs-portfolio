@@ -3,9 +3,12 @@ export const metaData = {
   name: "Sakshee Patil",
   title: "Sakshee Patil — Robotics & AI Engineer",
   description:
-    "Sakshee Patil, robotics and AI engineer at Chewy. Explore physical AI and human-robot interaction through social robots, learned locomotion, and an expressive lamp.",
+    "Sakshee Patil, robotics and AI engineer exploring physical AI and human-robot interaction through social robots, robot learning, and behavior control.",
   ogImage: "/og",
 };
+
+export const introLine =
+  "I went from mechanical engineering to AI, then back to robotics for the human part.";
 
 export const socialLinks = {
   github: "https://github.com/Sakshee5",
@@ -14,4 +17,5 @@ export const socialLinks = {
 };
 
 export const controller = socialLinks.github + "/robot-behavior-controllers";
+export const voiceGuide = controller + "/blob/main/docs/getting-started.md";
 export const sdk = socialLinks.github + "/robot-lamp-sdk";

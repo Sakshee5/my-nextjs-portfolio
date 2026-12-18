@@ -12,7 +12,7 @@ const choices = [
 ] as const;
 type Lamp = Awaited<ReturnType<typeof createLamp>>;
 
-export default function Noodle({ children }: { children?: React.ReactNode }) {
+export default function Noodle() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const lamp = useRef<Lamp>();
   const cmd = useRef<Command>({ name: "Follow", start: 0 });
@@ -83,12 +83,12 @@ export default function Noodle({ children }: { children?: React.ReactNode }) {
         href={controller}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Meet Noodle on GitHub, independent self project"
+        aria-label="Meet Noodle on GitHub, independent behavior controller project"
       >
         <span>
           Meet Noodle <FiArrowUpRight aria-hidden="true" />
         </span>
-        <small>Independent Self Project</small>
+        <small>Independent project</small>
         <svg
           className="sketch"
           aria-hidden="true"
@@ -146,14 +146,15 @@ export default function Noodle({ children }: { children?: React.ReactNode }) {
           </button>
         </div>
       )}
-      {children && (
+      {ready && (
         <div className="lamp-hint">
-          {ready && !sleeping && (
+          {sleeping ? (
+            "Tap the lamp to wake it."
+          ) : (
             <span>
-              <span className="cursor-hint">Move your cursor. </span>Tap Noodle for a nod.
+              <span className="cursor-hint">Move your cursor. </span>Tap the lamp for a nod.
             </span>
           )}
-          {children}
         </div>
       )}
     </div>
