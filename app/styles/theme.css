@@ -178,7 +178,7 @@ em,
   font-style: italic;
   font-weight: 400;
 }
-.hero em,
+.hero h1 em,
 .story-intro em {
   color: var(--accent);
   font-size: 1.08em;
