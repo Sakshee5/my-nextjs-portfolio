@@ -29,12 +29,11 @@ export function GET(request: Request) {
           />
           {metaData.name}
         </div>
-        <div style={{ fontSize: title ? 65 : 92, letterSpacing: -4, lineHeight: 1.06 }}>
-          {title || "Robotics, computer vision, and conversational AI."}
+        <div style={{ fontSize: title ? 65 : 72, letterSpacing: -4, lineHeight: 1.06 }}>
+          {title ||
+            "I studied mechanical engineering, built conversational AI, then gave it four legs."}
         </div>
-        <div style={{ fontSize: 32, color: "#a64b0e" }}>
-          Robotics &amp; AI Engineer
-        </div>
+        <div style={{ fontSize: 32, color: "#a64b0e" }}>Physical AI · Human-Robot Interaction</div>
       </div>
     ),
     { width: 1200, height: 630 },

@@ -1,5 +1,6 @@
 import { FiArrowUpRight } from "react-icons/fi";
 import { Featured } from "app/components/featured";
+import Go2 from "./go2";
 import { projects } from "./project-data";
 
 export const metadata = { title: "Projects" };
@@ -9,6 +10,7 @@ export default function Projects() {
     <section className="subpage">
       <h1>Projects</h1>
       <Featured />
+      <Go2 />
       <h2>Earlier experiments</h2>
       <div className="archive">
         {projects.map((project) => (

@@ -12,7 +12,7 @@ const choices = [
 ] as const;
 type Lamp = Awaited<ReturnType<typeof createLamp>>;
 
-export default function Noodle() {
+export default function Noodle({ children }: { children?: React.ReactNode }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const lamp = useRef<Lamp>();
   const cmd = useRef<Command>({ name: "Follow", start: 0 });
@@ -118,11 +118,7 @@ export default function Noodle() {
         )}
         <canvas ref={canvas} aria-hidden="true" />
       </button>
-      {state === "poster" ? (
-        <a href="/projects/noodle" className="more">
-          Explore Noodle →
-        </a>
-      ) : (
+      {state !== "poster" && (
         <div role="group" aria-label="Try a gesture" className="controls">
           {choices.map(([name, Icon]) => {
             const wake = name === "Sleep" && sleeping;
@@ -148,6 +144,16 @@ export default function Noodle() {
           >
             <FiRotateCcw />
           </button>
+        </div>
+      )}
+      {children && (
+        <div className="lamp-hint">
+          {ready && !sleeping && (
+            <span>
+              <span className="cursor-hint">Move your cursor. </span>Tap Noodle for a nod.
+            </span>
+          )}
+          {children}
         </div>
       )}
     </div>

@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
+import { socialLinks } from "./config";
 import { Contact } from "./components/footer";
 import Noodle from "./components/noodle";
 
@@ -9,24 +11,30 @@ export default function Home() {
       <section className="hero">
         <div>
           <p className="eyebrow">
-            <span className="dash" /> Robotics &amp; AI Engineer
+            <span className="dash" /> Robotics &amp; AI Engineer at{" "}
+            <Link href="/work-ex">Chewy</Link>
           </p>
           <h1>
             Hi, I’m <em>Sakshee.</em>
           </h1>
           <div className="intro">
             <p>
-              I work on robotics at <Link href="/work-ex">Chewy</Link>. I’m especially interested in
-              how a robot can show you it’s listening before it says a word.
+              I studied mechanical engineering, built conversational AI, then{" "}
+              <Link href="/projects/tailwag">gave it four legs</Link>.
             </p>
             <p>
-              For fun, I <Link href="/blog">write</Link>, <Link href="/play#art">make art</Link>,
-              and <Link href="/projects">build things</Link>.
+              For a robot, a <Link href="/projects#go2">paw tap</Link> is a balance problem. To us,
+              it can mean “hello.” That’s what draws me to physical AI and human-robot interaction
+              (HRI).
             </p>
           </div>
           <Contact />
         </div>
-        <Noodle />
+        <Noodle>
+          <Link href="/projects/noodle" className="more">
+            How Noodle works <FiArrowRight aria-hidden="true" />
+          </Link>
+        </Noodle>
       </section>
       <section className="my-story" id="my-story" aria-labelledby="story-heading">
         <div className="story-intro">
@@ -45,35 +53,39 @@ export default function Home() {
         />
         <div className="copy">
           <p>
-            I went from mechanical engineering at IIT Indore to generative AI at Deloitte and
-            eventually found my way back to the physical world through robotics.
+            At IIT Indore, I worked on a tiny robot that rolled through pipes to inspect them. These
+            days, I’m trying to make a desk lamp look shy.
           </p>
           <p>
-            I joined Deloitte without having it all figured out. Within months, I’d moved to the
-            GenAI solutioning team and started building products with large language models just as
-            the field was taking off.
+            The detour was through language. A few months into my job at Deloitte, I switched to the
+            GenAI team to build products with large language models. I went on to earn a master’s in
+            AI at <Link href="/edu">Duke</Link> and win the Duke AI Hackathon.
           </p>
           <p>
-            Learning on the fly became a habit. I went to <Link href="/edu">Duke</Link> for a
-            master’s in AI and won the Duke AI Hackathon. Later, as an AI Innovator intern at Chewy,
-            I led a team of three to win the company’s hackathon-style Unbound competition with a
-            conversational shopping assistant.
+            During my internship at <Link href="/work-ex">Chewy</Link>, I led a team of three to win
+            the Unbound competition with a conversational shopping assistant. The trust I earned
+            there helped me move into robotics.
           </p>
           <p>
-            The trust I earned at Chewy opened the door to physical AI. I led development of{" "}
-            <Link href="/projects/tailwag">Tailwag</Link>, a social robot that could turn toward the
-            person speaking and pick up a conversation where it left off. Building that kind of
-            embodied conversational intelligence meant bringing perception, dialogue, memory,
-            navigation, and expressive motion together.
+            I led development of <Link href="/projects/tailwag">Tailwag</Link>, a social robot dog.
+            When two people walked up, who should it turn to? I combined face and speaker
+            recognition so Tailwag could face the person talking and pick up the right conversation.
           </p>
           <p>
-            Today, my robotics work at Chewy includes robot learning. When priorities shifted and my
-            work on Tailwag ended, I wanted to keep exploring human-robot interaction (HRI). So I
-            started building <Link href="/projects/noodle">Noodle</Link> on my own.
+            I also trained <Link href="/projects#go2">six movement policies</Link> for the Unitree
+            Go2 in MuJoCo. When priorities shifted at Chewy and my work on Tailwag ended, I still
+            wanted to know how much a robot could say through movement alone. So I started building{" "}
+            <Link href="/projects/noodle">Noodle</Link>, my own simulated desk lamp.
           </p>
           <p className="reflection">
-            A lot of my career has been saying yes before feeling fully ready, trusting that if I
-            stay curious enough, I’ll figure it out along the way.
+            A lot of my career has been saying yes before I felt ready, then figuring it out along
+            the way.
+          </p>
+          <p className="invitation">
+            Working on physical AI or HRI?{" "}
+            <a href={"mailto:" + socialLinks.email}>
+              I’d love to talk <FiArrowUpRight aria-hidden="true" />
+            </a>
           </p>
         </div>
       </section>
