@@ -24,13 +24,13 @@ const projects = [
     title: "Tailwag",
     label: "Chewy",
     href: "/projects/tailwag",
-    text: "A social quadruped that turns toward the speaker and remembers where the conversation left off.",
+    text: "A social robot dog that could navigate the office, follow people, deliver messages, and fetch a ball with its magnetic snout.",
   },
   {
     title: "Noodle",
     label: "Independent project",
     href: "/projects/noodle",
-    text: "A behavior controller that coordinates 29 behaviors, from tracking a book to nodding without interrupting a song.",
+    text: "A behavior controller designed to work across different robots. I’m testing it on a simulated desk lamp with 29 behaviors.",
   },
 ];
 

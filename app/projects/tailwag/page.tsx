@@ -12,11 +12,14 @@ export default function Tailwag() {
         <div>
           <div className="eyebrow">Chewy · Robotics</div>
           <h1>Tailwag</h1>
-          <p>When two people approach a talking robot, how does it know whom to face?</p>
           <p>
-            I led development of Tailwag, a social quadruped built on the Unitree Go2. My work
-            brought conversation, perception, navigation, and expressive motion together on a mobile
-            robot.
+            I led development of Tailwag, a social quadruped built on the Unitree Go2. We combined
+            perception, memory, and navigation so it could recognize people, remember conversations,
+            and find its way around the office.
+          </p>
+          <p>
+            Tailwag could go to a specific location, follow someone around, or deliver a message to
+            a coworker. It could even play fetch, picking up a ball with its magnetic snout.
           </p>
         </div>
         <TailwagPhotos fullSizeLinks />
@@ -60,11 +63,11 @@ export default function Tailwag() {
           </div>
         </dl>
         <p>
-          That experience left me with a question I’m exploring independently. How much can a robot
-          tell us about what it’s doing through movement alone?
+          Working on Tailwag got me thinking about how much of a robot’s behavior I could reuse if
+          the next robot had a completely different body.
         </p>
         <Link className="more" href="/projects/noodle">
-          Meet Noodle →
+          Explore Noodle’s behavior controller →
         </Link>
       </div>
     </article>

@@ -20,9 +20,9 @@ export default function Home() {
             <p>{introLine}</p>
             <p>
               Working on <Link href="/projects/tailwag">Tailwag</Link> got me hooked on human-robot
-              interaction (HRI). Now I’m building the behavior controller for{" "}
-              <Link href="/projects/noodle">Noodle</Link>, a simulated desk lamp that can pause
-              mid-dance to nod at you without stopping the music.
+              interaction (HRI). Now I’m building a behavior controller that lets robots with
+              different bodies share behaviors. My first test case is{" "}
+              <Link href="/projects/noodle">Noodle</Link>, a simulated desk lamp.
             </p>
           </div>
           <Contact />
