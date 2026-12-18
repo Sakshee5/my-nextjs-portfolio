@@ -19,9 +19,13 @@ export default function Home() {
           <div className="intro">
             <p>{introLine}</p>
             <p>
-              Working on <Link href="/projects/tailwag">Tailwag</Link> got me hooked on human-robot
-              interaction (HRI). Now I’m building a behavior controller that lets robots with
-              different bodies share behaviors. My first test case is{" "}
+              At Chewy, I spent months teaching <Link href="/projects/tailwag">Tailwag</Link>, a
+              robot dog, to share an office with people. It could navigate the halls, turn to face
+              you when you spoke, and remember your last conversation.
+            </p>
+            <p>
+              That got me hooked on human-robot interaction (HRI). Now I’m building a behavior
+              controller that lets robots with different bodies share skills. My first test case is{" "}
               <Link href="/projects/noodle">Noodle</Link>, a simulated desk lamp.
             </p>
           </div>

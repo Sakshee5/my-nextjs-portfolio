@@ -29,7 +29,7 @@ export function GET(request: Request) {
           />
           {metaData.name}
         </div>
-        <div style={{ fontSize: title ? 65 : 72, letterSpacing: -4, lineHeight: 1.06 }}>
+        <div style={{ fontSize: 65, letterSpacing: -4, lineHeight: 1.06 }}>
           {title || introLine}
         </div>
         <div style={{ fontSize: 32, color: "#a64b0e" }}>Physical AI · Human-Robot Interaction</div>

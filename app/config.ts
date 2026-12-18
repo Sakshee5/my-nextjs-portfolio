@@ -8,7 +8,7 @@ export const metaData = {
 };
 
 export const introLine =
-  "I taught a robot dog to recognize who was speaking and turn to face them.";
+  "I’m a mechanical engineer turned AI engineer. In robotics, I get to be both.";
 
 export const socialLinks = {
   github: "https://github.com/Sakshee5",
