@@ -19,9 +19,9 @@ export default function Home() {
           <div className="intro">
             <p>{introLine}</p>
             <p>
-              At Chewy, I spent months teaching <Link href="/projects/tailwag">Tailwag</Link>, a
-              robot dog, to share an office with people. It could navigate the halls, turn to face
-              you when you spoke, and remember your last conversation.
+              At Chewy, I spent months teaching a <Link href="/projects/tailwag">robot dog</Link> to
+              share an office with people. It could navigate, perceive, follow, interact and
+              remember.
             </p>
             <p>
               That got me hooked on human-robot interaction (HRI). Now I’m building a behavior
