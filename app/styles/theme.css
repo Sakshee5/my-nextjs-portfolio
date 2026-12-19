@@ -202,6 +202,31 @@ em,
   text-decoration-color: var(--honey);
   text-underline-offset: 4px;
 }
+.intro .school {
+  white-space: nowrap;
+}
+.school img {
+  display: inline-block;
+  vertical-align: -0.24em;
+  height: 1.16em;
+  width: auto;
+  margin-right: 0.2em;
+}
+.dark .school img {
+  background: #fcfaf6;
+  border-radius: 25%;
+  padding: 2px;
+}
+@media (min-width: 1000px) {
+  .intro .tagline {
+    display: inline-block;
+  }
+}
+@media (max-width: 999px) {
+  .intro p:first-child {
+    text-wrap: balance;
+  }
+}
 .intro p:first-child {
   font-size: 1.18em;
   line-height: 1.43;

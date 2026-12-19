@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowUpRight, FiGithub } from "react-icons/fi";
-import { controller, introLine, socialLinks } from "./config";
+import { controller, socialLinks } from "./config";
 import { Contact } from "./components/footer";
 import Noodle from "./components/noodle";
 
@@ -17,7 +17,19 @@ export default function Home() {
             Hi, I’m <em>Sakshee.</em>
           </h1>
           <div className="intro">
-            <p>{introLine}</p>
+            <p>
+              I learned how machines move at{" "}
+              <Link className="school" href="/edu#iit-indore">
+                <Image src="/assets/iiti.png" width={26} height={28} alt="" loading="eager" />
+                IIT Indore
+              </Link>{" "}
+              and how they learn at{" "}
+              <Link className="school" href="/edu#duke">
+                <Image src="/assets/duke.png" width={28} height={28} alt="" loading="eager" />
+                Duke
+              </Link>
+              . <span className="tagline">Now I build robots that do both.</span>
+            </p>
             <p>
               At Chewy, I spent months teaching a <Link href="/projects/tailwag">robot dog</Link> to
               share an office with people. It could navigate, perceive, follow, interact and

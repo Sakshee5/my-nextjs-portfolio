@@ -8,7 +8,7 @@ export const metaData = {
 };
 
 export const introLine =
-  "I’m a mechanical engineer turned AI engineer. In robotics, I get to be both.";
+  "I learned how machines move at IIT Indore and how they learn at Duke. Now I build robots that do both.";
 
 export const socialLinks = {
   github: "https://github.com/Sakshee5",
