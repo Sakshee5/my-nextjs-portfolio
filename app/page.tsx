@@ -1,134 +1,101 @@
 import Image from "next/image";
+import Link from "next/link";
+import { FiArrowUpRight, FiGithub } from "react-icons/fi";
+import { controller, introLine, socialLinks } from "./config";
+import { Contact } from "./components/footer";
+import Noodle from "./components/noodle";
 
-export default function Page() {
+export default function Home() {
   return (
-    <div className="w-full">
-      <div className="custom-card">
-        <div className="flex flex-col md:flex-row items-center gap-8 p-8 md:p-10">
-          {/* Content */}
-          <div className="flex-1 space-y-6 text-center md:text-left order-2 md:order-1">
-            <div className="space-y-2">
-              <h2 className="text-lg md:text-xl font-medium text-[var(--text-primary)]">
-                Graduate Student | Duke University
-              </h2>
-              <h3 className="text-sm md:text-base text-[var(--text-secondary)] mb-5">
-                Artificial Intelligence
-              </h3>
-            </div>
-
-            <div className="space-y-4">
-              <p className="text-[var(--text-secondary)] text-sm md:text-base font-medium">
-                A builder at heart, passionate about transforming ideas into impactful realities.
-              </p>
-              <p className="text-[var(--text-primary)] text-xs md:text-sm">
-                Hey! I'm <span className="text-gradient">Sakshee</span>, 
-                an AI Engineer with 2+ years building Generative AI solutions at Deloitte, 
-                specializing in multi-agent LLM systems and RAG. Currently pursuing my master's in{" "}
-                <a 
-                  href="https://ai.meng.duke.edu/degree" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-gradient hover:opacity-80"
-                >
-                  AI
-                </a> at Duke, with a focus on Explainable AI for interpretable systems.
-              </p>
-            </div>
-
-            {/* Affiliations Logos */}
-            <div className="logo-grid mt-8">
-              {/* Education Section */}
-              <div>
-                <div className="logo-section-title">Education</div>
-                <div className="logo-section">
-                  <div className="logo-item tooltip-container" data-tooltip="IIT Indore">
-                    <Image
-                      src="/assets/iiti.png"
-                      alt="IIT Indore"
-                      width={40}
-                      height={40}
-                      className="object-contain"
-                    />
-                  </div>
-                  <div className="logo-item tooltip-container" data-tooltip="Duke University">
-                    <Image
-                      src="/assets/duke.png"
-                      alt="Duke University"
-                      width={40}
-                      height={40}
-                      className="object-contain"
-                    />
-                  </div>
-                </div>
-              </div>
-              
-              {/* Work Section */}
-              <div>
-                <div className="logo-section-title">Work Experience</div>
-                <div className="logo-section">
-                  <div className="logo-item tooltip-container" data-tooltip="Deloitte">
-                    <Image
-                      src="/assets/deloitte.png"
-                      alt="Deloitte"
-                      width={40}
-                      height={40}
-                      className="object-contain"
-                    />
-                  </div>
-                  <div className="logo-item tooltip-container" data-tooltip="Chewy">
-                    <Image
-                      src="/assets/chewy.png"
-                      alt="Chewy"
-                      width={40}
-                      height={40}
-                      className="object-contain"
-                    />
-                  </div>
-                  <div className="logo-item tooltip-container" data-tooltip="Fashivly">
-                    <Image
-                      src="/assets/fashivly.png"
-                      alt="Fashivly"
-                      width={40}
-                      height={40}
-                      className="object-contain"
-                    />
-                  </div>
-                  <div className="logo-item tooltip-container" data-tooltip="National University of Singapore">
-                    <Image
-                      src="/assets/nus.png"
-                      alt="National University of Singapore"
-                      width={40}
-                      height={40}
-                      className="object-contain"
-                    />
-                  </div>
-                  <div className="logo-item tooltip-container" data-tooltip="Tynker">
-                    <Image
-                      src="/assets/tynker.png"
-                      alt="Tynker"
-                      width={40}
-                      height={40}
-                      className="object-contain"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
+    <>
+      <section className="hero">
+        <div>
+          <p className="eyebrow">
+            <span className="dash" /> Robotics &amp; AI Engineer
+          </p>
+          <h1>
+            Hi, I’m <em>Sakshee.</em>
+          </h1>
+          <div className="intro">
+            <p>{introLine}</p>
+            <p>
+              At Chewy, I spent months teaching a <Link href="/projects/tailwag">robot dog</Link> to
+              share an office with people. It could navigate, perceive, follow, interact and
+              remember.
+            </p>
+            <p>
+              That got me hooked on human-robot interaction (HRI). Now I’m building a behavior
+              controller that lets robots with different bodies share skills. My first test case?{" "}
+              <Link href="/projects/noodle">Noodle</Link>, a simulated desk lamp.
+            </p>
           </div>
-
-          {/* Profile Image */}
-          <div className="image-container w-48 h-48 md:w-64 md:h-64 flex-shrink-0 order-1 md:order-2">
-            <Image
-              src="/profile.jpeg"
-              alt="Duke AIPI Hacakathon 2024 Winner"
-              width={256}
-              height={256}
-              priority
-              className="object-cover"
-            />
-          </div>
+          <Contact />
         </div>
-      </div>
-    </div>
+        <div>
+          <Noodle />
+          <a className="more lamp-repo" href={controller} target="_blank" rel="noopener noreferrer">
+            <FiGithub aria-hidden="true" />
+            Want to turn Noodle into a social presence?
+            <FiArrowUpRight aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+      <section className="my-story" id="my-story" aria-labelledby="story-heading">
+        <div className="story-intro">
+          <h2 className="eyebrow" id="story-heading">
+            <span className="dash" /> My story
+          </h2>
+          <p>
+            Builder. Learner. <em>Adapter.</em>
+          </p>
+        </div>
+        <Image
+          src="/profile.jpeg"
+          width={360}
+          height={390}
+          alt="Sakshee holding a hackathon trophy"
+        />
+        <div className="copy">
+          <ol className="career-path">
+            <li>
+              At <Link href="/edu">IIT Indore</Link>, I studied mechanical engineering and worked on
+              a tiny robot that rolled through pipes to inspect them. Computer vision was my way
+              into software and AI.
+            </li>
+            <li>
+              A few months into my job at <Link href="/work-ex">Deloitte</Link>, I switched to the
+              generative AI solutioning team. I started building products with large language models
+              just as the field was taking off.
+            </li>
+            <li>
+              I went to <Link href="/edu">Duke</Link> for a master’s in AI and won the Duke AI
+              Hackathon. As an intern at <Link href="/work-ex">Chewy</Link>, I led a team of three
+              to win the Unbound competition with a conversational shopping assistant.
+            </li>
+            <li>
+              The trust I earned there helped me move into physical AI. I led development of{" "}
+              <Link href="/projects/tailwag">Tailwag</Link> and ran a three-day field study with 32
+              employees. I also trained <Link href="/projects#go2">six movement policies</Link> for
+              the Unitree Go2 in MuJoCo.
+            </li>
+            <li>
+              When priorities shifted and my work on Tailwag ended, one question stuck with me. How
+              does a robot decide when to join in and when to give you space? That’s what I’m
+              exploring on my own with <Link href="/projects/noodle">Noodle</Link>.
+            </li>
+          </ol>
+          <p className="reflection">
+            A lot of my career has been saying yes before I felt ready, then figuring it out along
+            the way.
+          </p>
+          <p className="invitation">
+            Working on physical AI or HRI?{" "}
+            <a href={"mailto:" + socialLinks.email}>
+              I’d love to talk <FiArrowUpRight aria-hidden="true" />
+            </a>
+          </p>
+        </div>
+      </section>
+    </>
   );
 }

@@ -1,54 +1,32 @@
-"use client";
+import Link from "next/link";
+import { FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
+import { socialLinks } from "app/config";
 
-import React from "react";
-import {
-  FaGithub,
-  FaLinkedinIn,
-} from "react-icons/fa6";
-import { TbMailFilled } from "react-icons/tb";
-import { metaData, socialLinks } from "app/config";
-
-const YEAR = new Date().getFullYear();
-
-function SocialLink({ href, icon: Icon }) {
+export function Contact() {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
-      <Icon />
-    </a>
-  );
-}
-
-function SocialLinks() {
-  return (
-    <div className="flex text-lg gap-3.5 float-right transition-opacity duration-300 hover:opacity-90">
-      <SocialLink href={socialLinks.github} icon={FaGithub} />
-      <SocialLink href={socialLinks.linkedin} icon={FaLinkedinIn} />
-      <SocialLink href={`mailto:${socialLinks.email}`} icon={TbMailFilled} />
+    <div className="contact">
+      <a href={socialLinks.github}>
+        <FiGithub />
+        GitHub
+      </a>
+      <a href={socialLinks.linkedin}>
+        <FiLinkedin />
+        LinkedIn
+      </a>
+      <a href={"mailto:" + socialLinks.email}>
+        <FiMail />
+        Email
+      </a>
     </div>
   );
 }
 
 export default function Footer() {
   return (
-    <small className="block lg:mt-24 mt-16 text-[#1C1C1C] dark:text-[#D4D4D4]">
-      <time>© {YEAR}</time>{" "}
-      <a
-        className="no-underline"
-        href={socialLinks.github}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {metaData.title}
-      </a>
-      <style jsx>{`
-        @media screen and (max-width: 480px) {
-          article {
-            padding-top: 2rem;
-            padding-bottom: 4rem;
-          }
-        }
-      `}</style>
-      <SocialLinks />
-    </small>
+    <footer className="bottom">
+      <Link href="/">© {new Date().getFullYear()} Sakshee Patil</Link>
+      <Link href="/#my-story">My story</Link>
+      <Contact />
+    </footer>
   );
 }

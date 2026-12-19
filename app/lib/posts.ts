@@ -51,7 +51,7 @@ function getMDXData(dir: string) {
 }
 
 export function getBlogPosts() {
-  return getMDXData(path.join(process.cwd(), "content"));
+  return getMDXData(path.join(process.cwd(), "content")).filter(post => post.slug !== "getting-started" && post.slug !== "custom-mdx-examples");
 }
 
 export function formatDate(date: string, includeRelative = false) {

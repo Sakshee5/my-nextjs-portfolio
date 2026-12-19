@@ -1,14 +1,22 @@
 export const metaData = {
-  baseUrl: "https://nextfolio-template.vercel.app/",
-  title: "Sakshee Patil",
-  name: "Sirius",
-  ogImage: "/opengraph-image.png",
+  baseUrl: "https://sakshee-patil.vercel.app",
+  name: "Sakshee Patil",
+  title: "Sakshee Patil — Robotics & AI Engineer",
   description:
-    "A clean, fast, and lightweight portfolio template built with Next.js, Vercel, and Tailwind CSS for optimal performance.",
+    "Sakshee Patil, robotics and AI engineer exploring physical AI and human-robot interaction through social robots, robot learning, and behavior control.",
+  ogImage: "/og",
 };
+
+export const introLine =
+  "I’m a mechanical engineer turned AI engineer. In robotics, I get to be both.";
 
 export const socialLinks = {
   github: "https://github.com/Sakshee5",
   linkedin: "https://www.linkedin.com/in/sakshee-patil-5072b51b5/",
   email: "saksheepatil05@gmail.com",
 };
+
+export const resumePath = "/Sakshee_Patil_Resume.pdf";
+export const controller = socialLinks.github + "/robot-behavior-controllers";
+export const voiceGuide = controller + "/blob/main/docs/getting-started.md";
+export const sdk = socialLinks.github + "/robot-lamp-sdk";

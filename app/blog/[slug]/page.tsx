@@ -62,7 +62,7 @@ export default function Blog({ params }) {
   }
 
   return (
-    <section>
+    <section className="subpage reading">
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -76,7 +76,7 @@ export default function Blog({ params }) {
             description: post.metadata.summary,
             image: post.metadata.image
               ? `${metaData.baseUrl}${post.metadata.image}`
-              : `/og?title=${encodeURIComponent(post.metadata.title)}`,
+              : `${metaData.baseUrl}/og?title=${encodeURIComponent(post.metadata.title)}`,
             url: `${metaData.baseUrl}/blog/${post.slug}`,
             author: {
               "@type": "Person",
@@ -85,7 +85,7 @@ export default function Blog({ params }) {
           }),
         }}
       />
-      <h1 className="title mb-3 font-medium text-2xl tracking-tight">
+      <h1 className="title">
         {post.metadata.title}
       </h1>
       <div className="flex justify-between items-center mt-2 mb-8 text-medium">

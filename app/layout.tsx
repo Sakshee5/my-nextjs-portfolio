@@ -3,6 +3,7 @@ import "app/styles/theme.css";
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import { ThemeProvider } from "./components/theme-switch";
 import { Navbar } from "./components/nav";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -37,39 +38,34 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: metaData.name,
+    title: metaData.title,
     card: "summary_large_image",
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: { url: "/mark.svg?v=sp", type: "image/svg+xml", sizes: "any" },
   },
 };
 
-const cx = (...classes) => classes.filter(Boolean).join(" ");
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={cx(GeistSans.variable, GeistMono.variable)}>
+    <html
+      lang="en"
+      className={GeistSans.variable + " " + GeistMono.variable}
+      suppressHydrationWarning
+    >
       <body>
-        <div className="h-screen flex flex-col">
-          <div className="w-full max-w-[900px] mx-auto px-4 flex flex-col h-full">
-            <header className="py-4">
-              <Navbar />
-            </header>
-            <main className="flex-grow flex items-center justify-center">
-              {children}
-            </main>
-            <footer className="py-4">
-              <Footer />
-            </footer>
+        <ThemeProvider attribute="class" defaultTheme="system" disableTransitionOnChange>
+          <div className="wrap">
+            <a href="#content" className="skip">
+              Skip to content
+            </a>
+            <Navbar />
+            <main id="content">{children}</main>
+            <Footer />
           </div>
-        </div>
-        <Analytics />
-        <SpeedInsights />
+        </ThemeProvider>
+        {process.env.VERCEL && <Analytics />}
+        {process.env.VERCEL && <SpeedInsights />}
       </body>
     </html>
   );

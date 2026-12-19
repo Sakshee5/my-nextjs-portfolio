@@ -1,34 +1,45 @@
-import Link from "next/link";
-import { metaData } from "../config";
+"use client";
 
-const navItems = {
-  "/edu": { name: "Education" },
-  "/work-ex": { name: "Work" },
-  "/projects": { name: "Projects" },
-  "/blog": { name: "Blog" },
-  "/photos": { name: "Photos" },
-};
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { FiArrowUpRight } from "react-icons/fi";
+import { resumePath } from "app/config";
+import { ThemeSwitch } from "./theme-switch";
+
+const sections = [
+  ["/work-ex", "Work"],
+  ["/projects", "Projects"],
+  ["/edu", "Education"],
+  ["/blog", "Writing"],
+  ["/play", "Play"],
+];
 
 export function Navbar() {
+  const path = usePathname();
   return (
-    <nav className="py-6">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="flex items-center">
-          <Link href="/" className="text-2xl font-semibold tracking-tight text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors">
-            {metaData.title}
+    <nav aria-label="Main" className="topbar">
+      <Link href="/" className="wordmark">
+        Sakshee Patil
+      </Link>
+      <div className="navlinks">
+        {sections.map(([href, name]) => (
+          <Link key={href} href={href} aria-current={path.startsWith(href) ? "page" : undefined}>
+            {name}
           </Link>
-        </div>
-        <div className="flex flex-row gap-3 items-center justify-end flex-wrap">
-          {Object.entries(navItems).map(([path, { name }]) => (
-            <Link
-              key={path}
-              href={path}
-              className="nav-link text-sm"
-            >
-              {name}
-            </Link>
-          ))}
-        </div>
+        ))}
+      </div>
+      <div className="navtools">
+        <ThemeSwitch />
+        <a
+          className="resume-link"
+          href={resumePath}
+          target="_blank"
+          rel="noopener noreferrer"
+          type="application/pdf"
+          aria-label="Résumé (PDF, opens in a new tab)"
+        >
+          Résumé <FiArrowUpRight />
+        </a>
       </div>
     </nav>
   );
