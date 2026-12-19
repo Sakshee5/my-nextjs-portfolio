@@ -4,7 +4,7 @@ export default function Education() {
   return (
     <section className="subpage narrow">
       <h1>Education</h1>
-      <article className="entry">
+      <article id="duke" className="entry">
         <span className="meta">2024 – 2025</span>
         <div>
           <h2>Duke University</h2>
@@ -20,7 +20,7 @@ export default function Education() {
           <span className="meta">GPA 4.0</span>
         </div>
       </article>
-      <article className="entry">
+      <article id="iit-indore" className="entry">
         <span className="meta">2018 – 2022</span>
         <div>
           <h2>Indian Institute of Technology Indore</h2>
