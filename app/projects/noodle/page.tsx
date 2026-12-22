@@ -24,17 +24,19 @@ export default function ControllerStory() {
             Run it across robots.
           </h1>
           <p>
-            I wrote one greeting. In simulation, when a face comes into view, Noodle blinks its
-            light. The SO-101 arm bows and snaps its gripper.
+            I wanted to teach robots how to interact with people without rewriting each skill for
+            every new body. In my framework, each behavior declares what triggers it and what it
+            needs. The controller decides which behaviors can run together.
           </p>
           <p>
-            The lamp and arm share <strong>23 behaviors</strong>, including object tracking. To add
-            a new robot, I write an adapter that translates shared commands into movements its body
-            can make.
+            A greeting is one of <strong>23 behaviors</strong> the Noodle desk lamp and SO-101 arm
+            share in simulation. Both react to a face coming into view, but each robot’s adapter
+            turns the same request into a different gesture. Noodle blinks its light. The arm bows
+            and snaps its gripper.
           </p>
           <p>
-            On TurtleBot3, say <em>“Go to my desk”</em> mid-patrol. The same controller pauses the
-            patrol, sends a goal to ROS 2 Nav2, then resumes the route after the detour.
+            The same controller handles interruptions on TurtleBot3. Say <em>“Go to my desk”</em>{" "}
+            mid-patrol and it pauses the patrol, sends a goal to ROS 2 Nav2, then resumes the route.
           </p>
           <div className="controller-links">
             <a className="more" href={controller}>
