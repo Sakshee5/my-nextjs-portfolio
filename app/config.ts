@@ -18,5 +18,3 @@ export const socialLinks = {
 
 export const resumePath = "/Sakshee_Patil_Resume.pdf";
 export const controller = socialLinks.github + "/robot-behavior-controllers";
-export const voiceGuide = controller + "/blob/main/docs/getting-started.md";
-export const sdk = socialLinks.github + "/robot-lamp-sdk";
