@@ -834,6 +834,12 @@ h2 {
 .story h1 {
   margin-bottom: 22px;
 }
+.controller-intro {
+  container-type: inline-size;
+}
+.controller-intro h1 {
+  font-size: min(9.5cqw, 54px);
+}
 .reading {
   max-width: 720px;
   margin-inline: auto;
@@ -999,16 +1005,15 @@ h2 {
   row-gap: 5px;
 }
 .project-title h3 {
-  max-width: calc(100% - 35px);
+  max-width: calc(100% - 40px);
+  text-wrap: balance;
 }
 .project-title svg {
   flex: none;
 }
-@media (max-width: 1150px) {
-  .project-title span {
-    order: 1;
-    flex-basis: 100%;
-  }
+.project-title span {
+  order: 1;
+  flex-basis: 100%;
 }
 @media (max-width: 840px) {
   .story .story-pair {
