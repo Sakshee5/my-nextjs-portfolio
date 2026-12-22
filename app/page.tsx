@@ -36,9 +36,9 @@ export default function Home() {
               remember.
             </p>
             <p>
-              That got me hooked on human-robot interaction (HRI). Now I use{" "}
-              <Link href="/projects/noodle">one behavior controller</Link> to make a lamp blink, a
-              robot arm bow, and a TurtleBot3 take a detour mid-patrol.
+              That got me hooked on human-robot interaction (HRI). Now I’m building a{" "}
+              <Link href="/projects/noodle">behavior framework</Link> that lets robots with
+              different bodies share skills.
             </p>
           </div>
           <Contact />

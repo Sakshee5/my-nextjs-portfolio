@@ -27,7 +27,7 @@ const projects = [
     text: "A social robot dog that could navigate the office, follow people, deliver messages, and fetch a ball with its magnetic snout.",
   },
   {
-    title: "One controller, three robots",
+    title: "Write a behavior once. Run it across robots.",
     label: "Independent project",
     href: "/projects/noodle",
     text: "One greeting makes Noodle blink and an SO-101 arm bow. The same controller handles voice-guided navigation on TurtleBot3.",

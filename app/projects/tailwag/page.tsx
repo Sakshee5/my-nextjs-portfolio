@@ -67,7 +67,7 @@ export default function Tailwag() {
           the next robot had a completely different body.
         </p>
         <Link className="more" href="/projects/noodle">
-          See one controller run three robots →
+          Explore the behavior framework →
         </Link>
       </div>
     </article>

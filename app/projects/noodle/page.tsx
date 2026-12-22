@@ -4,9 +4,9 @@ import { controller } from "app/config";
 import { robots, RobotSketch } from "app/components/robot-sketch";
 
 export const metadata = {
-  title: "One controller, three robots",
+  title: "Write a behavior once. Run it across robots.",
   description:
-    "How a single Python framework coordinates greetings, gestures and voice-guided navigation on Noodle, SO-101 and TurtleBot3 in simulation.",
+    "How a shared adapter interface lets robots reuse behaviors, from a greeting on a lamp and an arm to voice-guided navigation on TurtleBot3.",
 };
 
 export default function ControllerStory() {
@@ -16,20 +16,21 @@ export default function ControllerStory() {
         ← Projects
       </Link>
       <div className="pair story-pair">
-        <div>
-          <div className="eyebrow">Independent project · Simulation</div>
+        <div className="controller-intro">
+          <div className="eyebrow">Independent project · Robot behavior framework</div>
           <h1>
-            One controller.
+            Write a behavior once.
             <br />
-            Three robots.
+            Run it across robots.
           </h1>
           <p>
-            I wrote one greeting. When a face comes into view, Noodle blinks its light. The SO-101
-            arm bows and snaps its gripper.
+            I wrote one greeting. In simulation, when a face comes into view, Noodle blinks its
+            light. The SO-101 arm bows and snaps its gripper.
           </p>
           <p>
-            The lamp and arm share <strong>23 behaviors</strong>, including object tracking. Each
-            robot’s adapter translates the same requests into its own movements.
+            The lamp and arm share <strong>23 behaviors</strong>, including object tracking. To add
+            a new robot, I write an adapter that translates shared commands into movements its body
+            can make.
           </p>
           <p>
             On TurtleBot3, say <em>“Go to my desk”</em> mid-patrol. The same controller pauses the
