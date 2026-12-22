@@ -36,9 +36,9 @@ export default function Home() {
               remember.
             </p>
             <p>
-              That got me hooked on human-robot interaction (HRI). Now I’m building a behavior
-              controller that lets robots with different bodies share skills. My first test case?{" "}
-              <Link href="/projects/noodle">Noodle</Link>, a simulated desk lamp.
+              That got me hooked on human-robot interaction (HRI). Now I use{" "}
+              <Link href="/projects/noodle">one behavior controller</Link> to make a lamp blink, a
+              robot arm bow, and a TurtleBot3 take a detour mid-patrol.
             </p>
           </div>
           <Contact />
@@ -91,9 +91,9 @@ export default function Home() {
               the Unitree Go2 in MuJoCo.
             </li>
             <li>
-              When priorities shifted and my work on Tailwag ended, one question stuck with me. How
-              does a robot decide when to join in and when to give you space? That’s what I’m
-              exploring on my own with <Link href="/projects/noodle">Noodle</Link>.
+              When my work on Tailwag ended, I wanted to see how much of a robot’s behavior I could
+              reuse on a different body. I started with <Link href="/projects/noodle">Noodle</Link>,
+              a simulated desk lamp. Then I tried an arm and a mobile robot.
             </li>
           </ol>
           <p className="reflection">

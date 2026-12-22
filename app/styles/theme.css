@@ -397,14 +397,6 @@ h2 {
 .art:before {
   opacity: 0.12;
 }
-.art img,
-.art svg {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  position: absolute;
-  inset: 0;
-}
 .tailwag-photos {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -428,22 +420,32 @@ h2 {
 .project .tailwag-photos > * {
   aspect-ratio: auto;
 }
-.night {
-  background:
-    radial-gradient(ellipse at 30% 79%, #986237 0, #463930 22%, transparent 53%),
-    linear-gradient(125deg, #373633, #202729);
-  color: #ffdc94;
+.controller-art {
+  --robot-fill: #293131;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  background: radial-gradient(ellipse at 50% 10%, #524636, #293131 65%, #1d2426);
+  color: #ffe4b0;
+  container-type: inline-size;
 }
-.night img {
-  left: 18%;
-  filter: sepia(0.25) brightness(0.87);
+.controller-art > svg {
+  width: 7cqw;
+  height: 7cqw;
+  color: var(--honey);
 }
-.beam {
-  position: absolute;
-  inset: 24% 30% 0 5%;
-  background: linear-gradient(120deg, transparent 20%, #ffc76c35 66%, #ffd674a1);
-  clip-path: polygon(75% 0, 81% 31%, 28% 98%, 0 60%);
-  filter: blur(2px);
+.controller-art .branches {
+  width: 90%;
+  --connector: #ffc56999;
+  --branch: 3.5cqw;
+}
+.controller-art .branches > div {
+  justify-items: center;
+  display: grid;
+}
+.controller-art .branches svg {
+  width: 22cqw;
+  margin-top: 1.4cqw;
 }
 .motion-study {
   display: grid;
@@ -785,12 +787,11 @@ h2 {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .art img,
   .tailwag-photos img,
   .project svg {
     transition: transform 0.35s;
   }
-  .project:hover .art img,
+  .project:hover .controller-art .branches svg,
   .project:hover .tailwag-photos img,
   .tailwag-photos a:hover img {
     transform: scale(1.035);
@@ -884,14 +885,14 @@ h2 {
   margin-top: 22px;
 }
 .controller-links a,
-.robot-paths a {
+.robot-paths .guide {
   color: var(--accent);
   display: inline-flex;
   align-items: center;
   gap: 4px;
 }
 .controller-links a:hover,
-.robot-paths a:hover {
+.robot-paths a:hover .guide {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -902,7 +903,7 @@ h2 {
   line-height: 1.45;
 }
 .flow-step,
-.robot-paths > div {
+.robot-paths a {
   border-radius: 14px;
   border: 1px solid var(--line);
   background: var(--panel);
@@ -933,47 +934,80 @@ h2 {
   color: var(--ink);
   margin-bottom: 3px;
 }
-.robot-paths {
+.branches {
+  --connector: var(--accent);
+  --branch: 17px;
+  --space: 10px;
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  padding-top: 36px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space);
+  padding-top: calc(2 * var(--branch));
 }
-.robot-paths::before,
-.robot-paths::after {
+.branches::before,
+.branches::after {
   content: "";
   position: absolute;
-  height: 18px;
   top: 0;
   left: 50%;
-  border-left: 1px solid var(--accent);
+  height: 100%;
+  border-left: 1px solid var(--connector);
 }
-.robot-paths::after {
-  top: 18px;
-  left: calc(25% - 4px);
-  right: calc(25% - 4px);
-  border-top: 1px solid var(--accent);
-  border-right: 1px dashed var(--accent);
+.branches::before {
+  height: calc(2 * var(--branch));
 }
-.robot-paths > div {
+.branches::after {
+  top: var(--branch);
+  height: var(--branch);
+  left: calc((100% - 2 * var(--space)) / 6);
+  right: calc((100% - 2 * var(--space)) / 6);
+  border-top: 1px solid var(--connector);
+  border-right: 1px solid var(--connector);
+}
+.robot-paths a {
+  --robot-fill: var(--panel);
   display: grid;
   text-align: center;
   justify-items: center;
-  padding: 14px 4px;
-  gap: 4px;
+  padding: 14px 2px;
+  font-size: clamp(12px, 1.2vw, 14px);
 }
-.robot-paths > div:last-child {
-  background: transparent;
-  border-style: dashed;
-  border-color: var(--muted);
+.robot-paths a:hover {
+  border-color: var(--accent);
 }
-@media (max-width: 400px) {
-  .robot-paths {
-    font-size: 14px;
+.robot-paths a > svg {
+  width: min(76%, 70px);
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.robot-paths .guide {
+  margin-top: 10px;
+}
+.robot-paths strong {
+  font-size: clamp(14px, 1.4vw, 17px);
+}
+@media (max-width: 480px) {
+  .branches {
+    --space: 5px;
   }
   .robot-paths strong {
-    font-size: 15px;
+    font-size: clamp(12px, 3.7vw, 16px);
+  }
+}
+.project-title {
+  flex-wrap: wrap;
+  row-gap: 5px;
+}
+.project-title h3 {
+  max-width: calc(100% - 35px);
+}
+.project-title svg {
+  flex: none;
+}
+@media (max-width: 1150px) {
+  .project-title span {
+    order: 1;
+    flex-basis: 100%;
   }
 }
 @media (max-width: 840px) {
